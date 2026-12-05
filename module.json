@@ -7,7 +7,7 @@
   "compatibility": {
     "minimum": 13,
     "verified": 13,
-    "maximum": 13
+    "maximum": 14
   },
   "authors": [
     {
@@ -17,15 +17,6 @@
     }
   ],
   "relationships": {
-    "systems": [
-      {
-        "id": "projectfu",
-        "compatibility": {
-          "minimum": "4.7.0",
-          "verified": "4.7.0"
-        }
-      }
-    ],
     "requires": []
   },
   "esmodules": ["module.js"],

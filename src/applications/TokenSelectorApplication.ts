@@ -92,7 +92,7 @@ type TokenSelectorCallback = (tokens: TokenDocument[]) => void;
 
 interface TokenSelectorContext extends foundry.applications.api.ApplicationV2.RenderContext {
 
-  tokens: Token[];
+  tokens: foundry.canvas.placeables.Token[];
 
   buttons: foundry.applications.api.ApplicationV2.FormFooterButton[];
 }

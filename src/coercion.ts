@@ -5,10 +5,10 @@
  */
 export function coerceActor(arg: unknown): Actor | undefined {
   if (arg instanceof Actor) return arg;
-  if (arg instanceof Token) return arg.actor ?? undefined;
+  if (arg instanceof foundry.canvas.placeables.Token) return arg.actor ?? undefined;
   if (arg instanceof TokenDocument) return arg.actor ?? undefined;
 
-  if (typeof arg === "string" && game instanceof Game && game.actors) {
+  if (typeof arg === "string" && game instanceof foundry.Game && game.actors) {
     // Check ID
     let actor = game.actors.get(arg);
     if (actor instanceof Actor) return actor;
@@ -19,11 +19,11 @@ export function coerceActor(arg: unknown): Actor | undefined {
 
     // Check token ID
     let token = canvas?.scene?.tokens.get(arg);
-    if (token instanceof Token) return token.actor ?? undefined;
+    if (token instanceof foundry.canvas.placeables.Token) return token.actor ?? undefined;
 
     // Check token name
     token = canvas?.scene?.tokens.getName(arg);
-    if (token instanceof Token) return token.actor ?? undefined;
+    if (token instanceof foundry.canvas.placeables.Token) return token.actor ?? undefined;
 
     // Check UUID
     // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-explicit-any
@@ -52,8 +52,8 @@ export function coerceItem(arg1: unknown, arg2: unknown): Item | undefined {
   if (typeof arg2 === "string") {
     let item
 
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call
-    item = actor.getSingleItemByFuid(arg2);
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any
+    item = (actor as any).getSingleItemByFuid(arg2);
     if (item instanceof Item) return item;
 
     item = actor.items.get(arg2);
@@ -88,5 +88,5 @@ export function findZeroPower(arg: unknown): Item | undefined {
   if (!(actor instanceof Actor)) throw new Error(`Unable to locate actor: ${coerceString(arg)}`);
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any
-  return actor.items.find((item: any) => item.system?.optionalType === "projectfu.zeroPower" || item.type === "zeroPower");
+  return actor.items.find((item: any) => item.system?.data?.type === "projectfu.zeroPower" || item.type === "zeroPower");
 }

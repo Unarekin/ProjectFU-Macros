@@ -36,7 +36,7 @@ export class TargetSelectorApplication extends foundry.applications.api.Handleba
     }
   }
 
-  static onFormSubmit(this: TargetSelectorApplication, event: Event, form: HTMLFormElement, data: FormDataExtended) {
+  static onFormSubmit(this: TargetSelectorApplication, event: Event, form: HTMLFormElement, data: foundry.applications.ux.FormDataExtended) {
     const selected = Array.isArray(data.object.selected) ? data.object.selected : data.object.selected ? [data.object.selected] : [];
     // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-member-access
     if (game.user instanceof User && canvas?.tokens) (canvas.tokens as any).setTargets(selected);

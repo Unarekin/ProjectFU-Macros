@@ -3,7 +3,7 @@
   "exclude": ["./node_modules"],
   "files": ["./src/module.ts"],
   "compilerOptions": {
-    "baseUrl": "./src",
+    "rootDir": "./src",
     "outDir": "dist",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,

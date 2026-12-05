@@ -16,66 +16,63 @@
  * This script supports both the most recent Project FU version (2.4.8 at the time of writing), and 2.3.11,
  * and actually also works for Zero Powers.
  */
+try {
+  const actor = EricaPFU.coerceActor(args[0]);
+  if (!(actor instanceof Actor)) throw new Error(`Invalid actor: ${args[0]}`);
 
-(async () => {
-  try {
-    const actor = EricaPFU.coerceActor(args[0]);
-    if (!(actor instanceof Actor)) throw new Error(`Invalid actor: ${args[0]}`);
+  const ability = EricaPFU.coerceItem(actor, args[1]);
+  if (!(ability instanceof Item))
+    throw new Error(`Unable to locate item: ${args[1]}`);
 
-    const ability = EricaPFU.coerceItem(actor, args[1]);
-    if (!(ability instanceof Item))
-      throw new Error(`Unable to locate item: ${args[1]}`);
-
-    const progress =
-      typeof ability.system.progress === "object"
-        ? ability.system.progress
-        : typeof ability.system.data.progress === "object"
+  const progress =
+    typeof ability.system.progress === "object"
+      ? ability.system.progress
+      : typeof ability.system.data.progress === "object"
         ? ability.system.data.progress
         : undefined;
 
-    if (typeof progress === "undefined")
-      throw new Error(`${ability.name} does not have an associated clock.`);
+  if (typeof progress === "undefined")
+    throw new Error(`${ability.name} does not have an associated clock.`);
 
-    const adjust = typeof args[2] === "string" ? args[2].trim() : args[2];
+  const adjust = typeof args[2] === "string" ? args[2].trim() : args[2];
 
-    // const adjustment = EricaPFU.calculateStandardAdjustment(progress.current, adjust, 0, progress.max, true);
-    const adjustment = EricaPFU.calculateStandardAdjustment(
-      adjust,
-      progress.current,
-      progress.step,
-      progress.max,
-      true
-    );
+  // const adjustment = EricaPFU.calculateStandardAdjustment(progress.current, adjust, 0, progress.max, true);
+  const adjustment = EricaPFU.calculateStandardAdjustment(
+    adjust,
+    progress.current,
+    progress.step,
+    progress.max,
+    true
+  );
 
-    if (ability.system.progress) {
-      await actor.updateEmbeddedDocuments("Item", [
-        {
-          _id: ability.id,
-          system: {
+  if (ability.system.progress) {
+    await actor.updateEmbeddedDocuments("Item", [
+      {
+        _id: ability.id,
+        system: {
+          progress: {
+            current: adjustment,
+          },
+        },
+      },
+    ]);
+  } else if (ability.system.data.progress) {
+    await actor.updateEmbeddedDocuments("Item", [
+      {
+        _id: ability.id,
+        system: {
+          data: {
             progress: {
               current: adjustment,
             },
           },
         },
-      ]);
-    } else if (ability.system.data.progress) {
-      await actor.updateEmbeddedDocuments("Item", [
-        {
-          _id: ability.id,
-          system: {
-            data: {
-              progress: {
-                current: adjustment,
-              },
-            },
-          },
-        },
-      ]);
-    } else {
-      throw new Error("Unable to determine how to update ability progress.");
-    }
-  } catch (err) {
-    ui.notifications.error(err.message, { console: false });
-    console.error(err);
+      },
+    ]);
+  } else {
+    throw new Error("Unable to determine how to update ability progress.");
   }
-})();
+} catch (err) {
+  ui.notifications.error(err.message, { console: false });
+  console.error(err);
+}

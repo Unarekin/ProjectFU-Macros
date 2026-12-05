@@ -1,6 +1,6 @@
-import { DAMAGE_TYPE, DamageAffinity, IgnoreAffinity, RESOURCE_TYPE, ResourceAbbreviation } from "types";
+import { DAMAGE_TYPE, DamageAffinity, IgnoreAffinity, RESOURCE_TYPE, ResourceAbbreviation } from "../types";
 import { TokenSelectorApplication, TokenSelectorConfiguration } from "./TokenSelectorApplication";
-import { hasFlag } from "functions";
+import { hasFlag } from "../functions";
 import { DeepPartial } from "fvtt-types/utils";
 
 const PC_TYPE = "character";
@@ -15,7 +15,7 @@ const RESOURCE_KEYS: Record<RESOURCE_TYPE, string> = {
 
 export class ResourceModifierApplication extends foundry.applications.api.HandlebarsApplicationMixin(foundry.applications.api.ApplicationV2)<ResourceModifierContext, ResourceModifierConfiguration> {
 
-  readonly #tokens: (Token | TokenDocument)[] = [];
+  readonly #tokens: (foundry.canvas.placeables.Token | TokenDocument)[] = [];
   readonly #actors: Actor[] = [];
   readonly #dragDrop: foundry.applications.ux.DragDrop[] = [];
 
@@ -176,7 +176,7 @@ export class ResourceModifierApplication extends foundry.applications.api.Handle
           this.#tokens.push(...newTokens);
           void this.render();
         }
-      } as TokenSelectorConfiguration)).render(true);
+      } as TokenSelectorConfiguration)).render({ force: true });
 
     } catch (err) {
       ui.notifications?.error((err as Error).message, { localize: true });
@@ -231,7 +231,7 @@ export class ResourceModifierApplication extends foundry.applications.api.Handle
   private getZeroPower(target: TokenLike): Item | undefined {
     const items = target instanceof Actor ? target.items.contents : (target.actor?.items.contents ?? []);
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any
-    return items.find(item => (item.system as any).optionalType === ZP_TYPE);
+    return items.find(item => (item.system as any).data.type === ZP_TYPE);
   }
 
   private isPC(target: TokenLike): boolean {
@@ -493,7 +493,7 @@ export class ResourceModifierApplication extends foundry.applications.api.Handle
     }
   }
 
-  static async onFormSubmit(this: ResourceModifierApplication, event: Event, form: HTMLFormElement, formData: FormDataExtended) {
+  static async onFormSubmit(this: ResourceModifierApplication, event: Event, form: HTMLFormElement, formData: foundry.applications.ux.FormDataExtended) {
     try {
       const data = foundry.utils.expandObject(formData.object) as FormResults;
 
@@ -685,7 +685,7 @@ export class ResourceModifierApplication extends foundry.applications.api.Handle
 
 export interface ResourceModifierConfiguration extends foundry.applications.api.ApplicationV2.Configuration {
 
-  tokens?: (Token | TokenDocument)[];
+  tokens?: (foundry.canvas.placeables.Token | TokenDocument)[];
   actors?: Actor[];
 
   dragDrop?: DragDropConfig[]
@@ -746,7 +746,7 @@ interface TokenContext {
 }
 
 
-type TokenLike = Token | TokenDocument | Actor;
+type TokenLike = foundry.canvas.placeables.Token | TokenDocument | Actor;
 
 interface FormResults {
   attributeHP: number;

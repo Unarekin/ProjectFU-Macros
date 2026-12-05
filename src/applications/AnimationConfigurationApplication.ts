@@ -1,4 +1,4 @@
-import { AnimationConfiguration } from "types";
+import { AnimationConfiguration } from "../types";
 import { LocalizedError } from "../errors";
 import { DeepPartial } from "fvtt-types/utils";
 
@@ -59,7 +59,7 @@ export class AnimationConfigurationApplication extends foundry.applications.api.
 
   get title() { return game.i18n?.format(this.options.window.title, { name: this.#target.name ?? "" }) ?? this.options.window.title; }
 
-  static async onFormSubmit(this: AnimationConfigurationApplication, event: Event, form: HTMLFormElement, data: FormDataExtended) {
+  static async onFormSubmit(this: AnimationConfigurationApplication, event: Event, form: HTMLFormElement, data: foundry.applications.ux.FormDataExtended) {
     try {
       const parsed = foundry.utils.expandObject(data.object) as AnimationConfigurationResponse;
 
