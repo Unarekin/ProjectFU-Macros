@@ -36,14 +36,21 @@ try {
 
   const adjust = typeof args[2] === "string" ? args[2].trim() : args[2];
 
-  // const adjustment = EricaPFU.calculateStandardAdjustment(progress.current, adjust, 0, progress.max, true);
-  const adjustment = EricaPFU.calculateStandardAdjustment(
-    adjust,
-    progress.current,
-    progress.step,
-    progress.max,
-    true
-  );
+  let adjustment = undefined;
+  if (typeof adjust === "string") {
+    if (adjust[0] === "=") adjustment = parseFloat(adjust);
+    else if (adjust[0] === "+")
+      adjustment = progress.current + parseFloat(adjust.substring(1));
+    else if (adjust === "max") adjustment = progress.max;
+    else if (adjust === "min") adjustment = progress.min;
+    else if (adjust === "step") adjustment = progress.current + progress.step;
+    else adjustment = progress.current + parseFloat(adjust);
+  } else {
+    adjustment = parseFloat(adjust);
+  }
+
+  if (adjustment === undefined || isNaN(adjustment))
+    throw new Error(`Unable to calculate adjustment: ${args[2]}`);
 
   if (ability.system.progress) {
     await actor.updateEmbeddedDocuments("Item", [
