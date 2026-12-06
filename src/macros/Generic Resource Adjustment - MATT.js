@@ -34,7 +34,7 @@ try {
 
   const adjustedAmount = EricaPFU.adjustResource(adjust, value, max, true);
 
-  if (adjustedAmount !== current) {
+  if (adjustedAmount !== value) {
     await actor.update({
       system: {
         resources: {
