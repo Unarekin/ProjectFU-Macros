@@ -1,7 +1,7 @@
 {
   "name": "erica-pfu-macros",
-  "version": "2.0.2",
-  "description": "",
+  "version": "3.0.0",
+  "description": "A set of FoundryVTT macros developed to help with various tasks related to running a Fabula Ultima game via the Project FU system module.",
   "main": "dist/module.js",
   "scripts": {
     "watch": "npx onchange src/**/* -- yarn build",

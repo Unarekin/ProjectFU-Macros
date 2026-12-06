@@ -18,36 +18,34 @@
  * a Misc Ability
  */
 
-(async () => {
-  try {
-    if (!args[0]) throw new Error(`No actor provided.`);
-    if (!args[1]) throw new Error(`No item provided.`);
+try {
+  if (!args[0]) throw new Error(`No actor provided.`);
+  if (!args[1]) throw new Error(`No item provided.`);
 
-    const actor = await EricaPFU.coerceActor(args[0]);
-    if (!(actor instanceof Actor)) throw new Error(`Invalid actor: ${args[0]}`);
-    const item = await EricaPFU.coerceItem(actor, args[1]);
-    if (!(item instanceof Item)) throw new Error(`Invalid item: ${args[1]}`);
+  const actor = await EricaPFU.coerceActor(args[0]);
+  if (!(actor instanceof Actor)) throw new Error(`Invalid actor: ${args[0]}`);
+  const item = await EricaPFU.coerceItem(actor, args[1]);
+  if (!(item instanceof Item)) throw new Error(`Invalid item: ${args[1]}`);
 
-    const rp = item.system.rp;
+  const rp = item.system.rp;
 
-    if (typeof rp === "undefined")
-      throw new Error(`Item ${item.name} does not have resource points.`);
+  if (typeof rp === "undefined")
+    throw new Error(`Item ${item.name} does not have resource points.`);
 
-    const adjustedItem = EricaPFU.adjustProgressItem(rp, args[2]);
-    if (adjustedItem.current !== item.current) {
-      await actor.updateEmbeddedDocuments("Item", [
-        {
-          _id: item.id,
-          system: {
-            rp: {
-              current: adjustedItem.current,
-            },
+  const adjustedItem = EricaPFU.adjustProgressItem(rp, args[2]);
+  if (adjustedItem.current !== item.current) {
+    await actor.updateEmbeddedDocuments("Item", [
+      {
+        _id: item.id,
+        system: {
+          rp: {
+            current: adjustedItem.current,
           },
         },
-      ]);
-    }
-  } catch (err) {
-    ui.notifications.error(err.message, { console: false });
-    console.error(err);
+      },
+    ]);
   }
-})();
+} catch (err) {
+  ui.notifications.error(err.message, { console: false });
+  console.error(err);
+}

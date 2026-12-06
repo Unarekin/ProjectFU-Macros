@@ -8,6 +8,9 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   ...tseslint.configs.recommendedTypeChecked,
   {
+    rules: {
+      "@typescript-eslint/no-deprecated": "error",
+    },
     files: ["src/**/*.ts", "src/**.ts"],
     languageOptions: {
       parserOptions: {
