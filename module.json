@@ -1,12 +1,12 @@
 {
   "id": "erica-pfu-macros",
   "title": "Erica's Project FU Macros",
-  "description": "",
+  "description": "A set of FoundryVTT macros developed to help with various tasks related to running a Fabula Ultima game via the Project FU system module.",
   "version": "#{VERSION}#",
   "library": "false",
   "compatibility": {
-    "minimum": 13,
-    "verified": 13,
+    "minimum": 14,
+    "verified": 14,
     "maximum": 14
   },
   "authors": [
@@ -17,6 +17,15 @@
     }
   ],
   "relationships": {
+    "systems": [
+      {
+        "id": "projectfu",
+        "compatibility": {
+          "minimum": "5.0.0",
+          "verified": "5.0.0"
+        }
+      }
+    ],
     "requires": []
   },
   "esmodules": ["module.js"],
